@@ -85,7 +85,7 @@ button { font: inherit; font-weight: 650; cursor: pointer; border: 0; border-rad
 
   // the website arrives as one encrypted file, which only the password can open; the password never leaves the browser
   let arriving;
-  const fetched = () => arriving = arriving || fetch('/site.bin').then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
+  const fetched = () => arriving = arriving || fetch('/site.bin', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
 
   async function open(raw) {
     const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
