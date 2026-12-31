@@ -25,7 +25,7 @@
 // the password is only read on a safe connection
 if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) location.replace('https:' + location.href.slice(5));
 // someone who has already entered the password goes straight in, and sees the five letters where the home page has them
-try { if (localStorage.getItem('norma-key')) document.documentElement.className = /^\/(index(\.html)?)?$/.test(location.pathname) ? 'opening' : 'opening inner'; } catch (e) {}
+try { if (localStorage.getItem('norma-key')) document.documentElement.className = /^\/((index|es|ca|eu|fr|de|it)(\.html)?)?$/.test(location.pathname) ? 'opening' : 'opening inner'; } catch (e) {}
 </script>
 <style>
 @font-face { font-family: Archivo; src: url(/assets/fonts/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
@@ -62,9 +62,9 @@ button { font: inherit; font-weight: 650; cursor: pointer; border: 0; border-rad
 .opening h1 { flex: 1 0 auto; display: flex; flex-direction: column; }
 .opening .strip { --z: .76px; position: relative; flex: 1 0 104px; padding: 0; }
 .opening .strip svg { position: absolute; left: calc(20px + var(--z) * (113.4 - var(--w)) / 2); top: calc(50% - var(--z) * 51.8); width: calc(var(--z) * var(--w)); height: calc(var(--z) * 103.55); }
-.opening .note { flex: none; display: block; height: 341px; padding: 18px 20px; font-size: 15px; }
+.opening .note { flex: none; display: block; height: 365px; padding: 18px 20px; font-size: 15px; }
 @media (max-width: 374.98px) { .opening .strip { --z: .64px; } }
-@media (min-width: 400px) { .opening .note { height: 253px; } }
+@media (min-width: 404px) { .opening .note { height: 297px; } }
 @media (min-width: 640px) { .opening .note { height: 117px; } }
 @media (min-width: 640px) and (min-height: 480px) {
   .opening h1 { flex: 1 0 calc(18.6vw + 174px); flex-direction: row; container-type: size; }
@@ -104,7 +104,7 @@ button { font: inherit; font-weight: 650; cursor: pointer; border: 0; border-rad
   // Every page is a small encrypted file, which only the password can open; the password never leaves the browser.
   // Pictures and documents are other files, which come after the page.
   const packed = typeof DecompressionStream === 'function' ? '.z' : '';
-  const place = location.pathname.slice(1).replace(/\.html$/, '') || 'index', page = ['404','accessibility','index','legal','privacy'].includes(place) ? place : '404';
+  const place = location.pathname.slice(1).replace(/\.html$/, '') || 'index', page = ['404','accessibility','ca','de','es','eu','fr','index','it','legal','privacy'].includes(place) ? place : '404';
   const fetched = (file, how) => fetch('/x/' + file + '.bin', how).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); });
   const opened = async (data, key, pack) => {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(data, 0, 12) }, key, new Uint8Array(data, 12));
